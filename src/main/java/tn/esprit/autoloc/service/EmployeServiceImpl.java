@@ -3,6 +3,8 @@ package tn.esprit.autoloc.service;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IEmployeRepository;
@@ -12,6 +14,8 @@ import tn.esprit.autoloc.repository.IEmployeRepository;
 public class EmployeServiceImpl implements IEmployeService {
 
     private final IEmployeRepository employeRepository;
+
+    private final IAgenceService agenceService;
 
     @Override
     public Employe create(Employe employe) {
@@ -55,5 +59,22 @@ public class EmployeServiceImpl implements IEmployeService {
         if (employe.getNom() == null || employe.getNom().isBlank()) {
             throw new IllegalArgumentException("Le nom de l'employé est obligatoire");
         }
+    }
+
+    @Override
+    @Transactional
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe employe = findById(idEmploye);
+        employe.setAgence(null);
+        return employeRepository.save(employe);
+    }
+
+    @Override
+    @Transactional
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+        Employe employe = findById(idEmploye);
+        Agence agence = agenceService.findById(idAgence);
+        employe.setAgence(agence);
+        return employeRepository.save(employe);
     }
 }

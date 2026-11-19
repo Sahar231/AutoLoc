@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import lombok.AllArgsConstructor;
@@ -49,7 +50,7 @@ public class Vehicule {
             joinColumns = @JoinColumn(name = "vehicule_id"),
             inverseJoinColumns = @JoinColumn(name = "equipement_id")
     )
-    private Set<Equipement> equipements;
+    private Set<Equipement> equipements = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule")
     @JsonIgnore
@@ -58,4 +59,6 @@ public class Vehicule {
     @OneToMany(mappedBy = "vehicule")
     @JsonIgnore
     private List<Maintenance> maintenances;
+
+
 }

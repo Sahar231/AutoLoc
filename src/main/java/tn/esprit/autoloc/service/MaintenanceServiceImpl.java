@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -49,6 +50,11 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new ResourceNotFoundException("Maintenance", id);
         }
         maintenanceRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Maintenance> findByDateFinBetween(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 
     private void validate(Maintenance maintenance) {

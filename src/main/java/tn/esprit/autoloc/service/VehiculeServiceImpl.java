@@ -60,6 +60,71 @@ public class VehiculeServiceImpl implements IVehiculeService {
         vehiculeRepository.deleteById(id);
     }
 
+    @Override
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> findByCategorie(String categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> findByStatut(String statut) {
+        return vehiculeRepository.findByStatut(statut);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueContaining(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    @Override
+    public List<Vehicule> findByModeleStartingWith(String modele) {
+        return vehiculeRepository.findByModeleStartingWith(modele);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifLessThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifGreaterThanEqual(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueAndStatut(String marque, String statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> findByCategories(List<String> categories) {
+        return vehiculeRepository.findByCategorieIn(categories);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueAndTarifLessThan(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    @Override
+    public List<Vehicule> findAvailableSortedByTarifAsc() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc("DISPONIBLE");
+    }
+
+    @Override
+    public List<Vehicule> findAllSortedByTarifDesc() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
+
     private void validate(Vehicule vehicule) {
         if (vehicule.getTarifJournalier() != null
                 && vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {

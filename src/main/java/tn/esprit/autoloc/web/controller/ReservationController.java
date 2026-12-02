@@ -6,6 +6,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.Dto.ReservationResponseDto;
 import tn.esprit.autoloc.service.IReservationService;
@@ -40,6 +43,20 @@ public class ReservationController {
     @ApiResponse(responseCode = "200", description = "Liste des réservations du client")
     public List<ReservationResponseDto> findByClientId(@PathVariable Long idClient) {
         return reservationService.findResponsesByClientId(idClient);
+    }
+
+    @GetMapping("/recherche/date-debut-apres")
+    @Operation(summary = "Lister les réservations dont la date de début est postérieure à une date")
+    public List<Reservation> findByDateDebutAfter(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateDebutAfter(date);
+    }
+
+    @GetMapping("/recherche/date-fin-avant")
+    @Operation(summary = "Lister les réservations dont la date de fin est antérieure à une date")
+    public List<Reservation> findByDateFinBefore(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateFinBefore(date);
     }
 
     @GetMapping("/{id}")

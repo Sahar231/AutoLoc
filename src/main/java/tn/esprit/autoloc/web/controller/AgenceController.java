@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
 
@@ -65,6 +66,18 @@ public class AgenceController {
     })
     public Agence update(@PathVariable Long id, @RequestBody Agence agence) {
         return agenceService.update(id, agence);
+    }
+
+    @GetMapping("/recherche/ville")
+    @Operation(summary = "Rechercher les agences par ville")
+    public List<Agence> findByVille(@RequestParam String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    @GetMapping("/recherche/nom")
+    @Operation(summary = "Rechercher les agences dont le nom se termine par une chaîne")
+    public List<Agence> findByNomEndingWith(@RequestParam String suffixe) {
+        return agenceService.findByNomEndingWith(suffixe);
     }
 
     @DeleteMapping("/{id}")

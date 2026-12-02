@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.Dto.ClientRequestDto;
+import tn.esprit.autoloc.Dto.ClientResponseDto;
 import tn.esprit.autoloc.service.IClientService;
 
 @RestController
@@ -40,8 +43,8 @@ public class ClientController {
         @ApiResponse(responseCode = "200", description = "Client trouvé"),
         @ApiResponse(responseCode = "404", description = "Client introuvable")
     })
-    public Client findById(@PathVariable Long id) {
-        return clientService.findById(id);
+    public ClientResponseDto findById(@PathVariable Long id) {
+        return clientService.findResponseById(id);
     }
 
     @PostMapping
@@ -51,8 +54,8 @@ public class ClientController {
         @ApiResponse(responseCode = "201", description = "Client créé"),
         @ApiResponse(responseCode = "400", description = "Données invalides")
     })
-    public Client create(@RequestBody Client client) {
-        return clientService.create(client);
+    public ClientResponseDto create(@Valid @RequestBody ClientRequestDto request) {
+        return clientService.create(request);
     }
 
     @PutMapping("/{id}")

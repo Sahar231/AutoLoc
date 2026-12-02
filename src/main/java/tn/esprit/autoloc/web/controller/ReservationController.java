@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.Dto.ReservationResponseDto;
 import tn.esprit.autoloc.service.IReservationService;
 
 @RestController
@@ -30,8 +31,15 @@ public class ReservationController {
     @GetMapping
     @Operation(summary = "Lister les réservations")
     @ApiResponse(responseCode = "200", description = "Liste des réservations")
-    public List<Reservation> findAll() {
-        return reservationService.findAll();
+    public List<ReservationResponseDto> findAll() {
+        return reservationService.findAllResponses();
+    }
+
+    @GetMapping("/client/{idClient}")
+    @Operation(summary = "Lister les réservations d'un client")
+    @ApiResponse(responseCode = "200", description = "Liste des réservations du client")
+    public List<ReservationResponseDto> findByClientId(@PathVariable Long idClient) {
+        return reservationService.findResponsesByClientId(idClient);
     }
 
     @GetMapping("/{id}")

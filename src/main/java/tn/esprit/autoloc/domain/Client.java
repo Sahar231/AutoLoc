@@ -31,7 +31,7 @@ public class Client {
     private String nom;
     private String prenom;
 
-    @Column(nullable = false, unique = true)
+    @Column(unique = true)
     private String email;
 
     private String telephone;

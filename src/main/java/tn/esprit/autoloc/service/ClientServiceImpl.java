@@ -4,7 +4,10 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.Dto.ClientRequestDto;
+import tn.esprit.autoloc.Dto.ClientResponseDto;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 
 @Service
@@ -12,6 +15,19 @@ import tn.esprit.autoloc.repository.IClientRepository;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
+
+    @Override
+    public ClientResponseDto create(ClientRequestDto request) {
+        Client client = clientMapper.toEntity(request);
+        validate(client);
+        return clientMapper.toResponseDto(clientRepository.save(client));
+    }
+
+    @Override
+    public ClientResponseDto findResponseById(Long id) {
+        return clientMapper.toResponseDto(findById(id));
+    }
 
     @Override
     public Client create(Client client) {
@@ -58,8 +74,8 @@ public class ClientServiceImpl implements IClientService {
         if (client.getNom() == null || client.getNom().isBlank()) {
             throw new IllegalArgumentException("Le nom du client est obligatoire");
         }
-        if (client.getEmail() == null || client.getEmail().isBlank()) {
-            throw new IllegalArgumentException("L'adresse e-mail du client est obligatoire");
+        if (client.getPrenom() == null || client.getPrenom().isBlank()) {
+            throw new IllegalArgumentException("Le prénom du client est obligatoire");
         }
     }
 }

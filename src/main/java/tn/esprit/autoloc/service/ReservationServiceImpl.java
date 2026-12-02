@@ -3,8 +3,11 @@ package tn.esprit.autoloc.service;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.Dto.ReservationResponseDto;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
 @Service
@@ -12,6 +15,23 @@ import tn.esprit.autoloc.repository.IReservationRepository;
 public class ReservationServiceImpl implements IReservationService {
 
     private final IReservationRepository reservationRepository;
+    private final ReservationMapper reservationMapper;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findAllResponses() {
+        return reservationRepository.findAll().stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findResponsesByClientId(Long idClient) {
+        return reservationRepository.findByClient_IdClient(idClient).stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
 
     @Override
     public Reservation create(Reservation reservation) {

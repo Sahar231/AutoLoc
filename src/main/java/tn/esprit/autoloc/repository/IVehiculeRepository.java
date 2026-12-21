@@ -19,4 +19,6 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(String statut);
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+
 }

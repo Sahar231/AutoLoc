@@ -29,7 +29,7 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     @Transactional(readOnly = true)
     public List<ReservationResponseDto> findResponsesByClientId(Long idClient) {
-        return reservationRepository.findByClient_IdClient(idClient).stream()
+        return reservationRepository.getReservationsByClient(idClient).stream()
                 .map(reservationMapper::toResponseDto)
                 .toList();
     }
